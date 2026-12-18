@@ -45,7 +45,7 @@ Do these on **https://github.com/sreekardacharla-debug/dejadeploy**:
 
 A dead or missing demo link is the #1 reason people bounce before starring. The options considered:
 
-1. **Render Blueprint (free tier):** backend Docker service + Postgres (or SQLite disk), set env vars from `.env.example`, set `DEJADEPLOY_DEMO_ENABLED=true` for the public demo, `DEJADEPLOY_ADMIN_TOKEN` empty for demo mode or expose via a read-only token.
+1. **Render Blueprint (free tier):** backend Docker service + frontend Docker service, set env vars from `.env.example`, set `DEJADEPLOY_DEMO_ENABLED=true` for the public demo, `DEJADEPLOY_ADMIN_TOKEN` empty for demo mode or expose via a read-only token. — *Bundled: `render.yaml` + "Deploy to Render" button in README.*
 2. **Railway / Fly.io:** deploy `backend/` Dockerfile; deploy `frontend/` or use Vercel with `NEXT_PUBLIC_API_URL` pointing at the backend.
 3. **Temporary:** Cloudflare quick tunnel (`cloudflared tunnel --url http://localhost:8000`) for the launch week, clearly marked as a demo link. *(Currently in use — see status above.)*
 

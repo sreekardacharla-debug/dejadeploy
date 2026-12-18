@@ -1,0 +1,75 @@
+services:
+  - type: web
+    name: dejadeploy-backend
+    env: docker
+    plan: free
+    dockerfile: Dockerfile
+    # Context is the repo root; Dockerfile is in ./backend
+    autoDeployBranches:
+      - main
+    envVars:
+      # Hindsight + OpenRouter (required for LLM analysis)
+      - from: .env
+        key: HINDSIGHT_API_URL
+      - from: .env
+        key: HINDSIGHT_API_KEY
+      - from: .env
+        key: OPENROUTER_API_KEY
+      - from: .env
+        key: OPENROUTER_API_URL
+      - from: .env
+        key: OPENROUTER_MODEL
+      - from: .env
+        key: OPENROUTER_FALLBACK_MODEL
+      # App config
+      - from: .env
+        key: DEJADEPLOY_ORG
+      - from: .env
+        key: DATABASE_URL
+      - from: .env
+        key: DEJADEPLOY_ADMIN_TOKEN
+      - from: .env
+        key: DEJADEPLOY_WEBHOOK_TOKEN
+      - from: .env
+        key: NEXT_PUBLIC_API_URL
+      - from: .env
+        key: NEXT_PUBLIC_ADMIN_TOKEN
+      - from: .env
+        key: FRONTEND_URL
+      - from: .env
+        key: BACKEND_URL
+      - from: .env
+        key: DEJADEPLOY_CORS_ORIGINS
+      - from: .env
+        key: RATE_LIMIT_PER_MINUTE
+      - from: .env
+        key: MAX_REQUEST_BYTES
+      # Optional: Redis for shared rate limiter (uncomment if you add the redis extra)
+      # - from: .env
+      #   key: REDIS_URL
+    # Health check hits the /health endpoint
+    healthCheckPath: /health
+    # Expose port 8000 to the public internet (Render assigns https://<name>.onrender.com)
+    publicPort: 8000
+
+  - type: web
+    name: dejadeploy-frontend
+    env: docker
+    plan: free
+    dockerfile: Dockerfile
+    # Build args for the Next.js Dockerfile
+    buildArgs:
+      NEXT_PUBLIC_API_URL: https://dejadeploy-backend.onrender.com
+      NEXT_PUBLIC_ADMIN_TOKEN: ''
+    autoDeployBranches:
+      - main
+    # The frontend listens on port 3000 internally; Render will proxy to it
+    # We map port 3000 → Render will provide https automatically
+    # The backend (port 8000) is public; the frontend is public too
+    healthCheckPath: /
+
+deploy:
+  # Deploy backend first, then frontend
+  order:
+    - dejadeploy-backend
+    - dejadeploy-frontend
