@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="DéjàDeploy — PR-time AI reliability reviewer powered by Hindsight memory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#1b1238"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="340" rx="28" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="170" fill="url(#glow)" filter="url(#soft)"/>
+  <circle cx="200" cy="300" r="150" fill="#7c5cff" opacity="0.10" filter="url(#soft)"/>
+
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <path d="M0 70 H1280 M0 140 H1280 M0 210 H1280 M0 280 H1280"/>
+    <path d="M160 0 V340 M320 0 V340 M480 0 V340 M640 0 V340 M800 0 V340 M960 0 V340 M1120 0 V340"/>
+  </g>
+
+  <!-- logo mark: memory ring with rewind arrow -->
+  <g transform="translate(92 92)">
+    <circle cx="46" cy="46" r="44" fill="none" stroke="url(#accent)" stroke-width="5"/>
+    <path d="M46 22 A24 24 0 1 1 24 38" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M20 20 L24 39 L42 34" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="46" r="5" fill="#e2e8f0"/>
+  </g>
+
+  <text x="212" y="128" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="800" fill="#f8fafc" letter-spacing="-1">DéjàDeploy</text>
+  <rect x="214" y="146" width="296" height="5" rx="2.5" fill="url(#accent)"/>
+
+  <text x="214" y="196" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="500" fill="#cbd5e1">PR-time AI reliability reviewer powered by Hindsight memory</text>
+  <text x="214" y="230" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#94a3b8">“Every outage teaches your team a lesson — DéjàDeploy makes sure the same mistake never ships twice.”</text>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600">
+    <rect x="214" y="262" width="176" height="34" rx="17" fill="#7c5cff" fill-opacity="0.16" stroke="#7c5cff" stroke-opacity="0.55"/>
+    <text x="302" y="284" text-anchor="middle" fill="#c4b5fd">Hindsight memory</text>
+
+    <rect x="404" y="262" width="188" height="34" rx="17" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="498" y="284" text-anchor="middle" fill="#7dd3fc">PR-time risk review</text>
+
+    <rect x="606" y="262" width="158" height="34" rx="17" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55"/>
+    <text x="685" y="284" text-anchor="middle" fill="#6ee7b7">Band AI · MCP</text>
+
+    <rect x="778" y="262" width="170" height="34" rx="17" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-opacity="0.5"/>
+    <text x="863" y="284" text-anchor="middle" fill="#f9a8d4">GitHub Action</text>
+  </g>
+
+  <!-- right side: verdict card -->
+  <g transform="translate(900 84)">
+    <rect width="300" height="182" rx="18" fill="#0f172a" fill-opacity="0.86" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="24" y="38" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#94a3b8">PR #412 · payments-service</text>
+    <text x="24" y="76" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#fb7185">CRITICAL</text>
+    <text x="176" y="74" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#fda4af">95/100</text>
+    <rect x="24" y="94" width="252" height="8" rx="4" fill="#1e293b"/>
+    <rect x="24" y="94" width="239" height="8" rx="4" fill="#fb7185"/>
+    <text x="24" y="126" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#e2e8f0">Matches INC-2041 · Diwali sale UPI outage</text>
+    <text x="24" y="148" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#94a3b8">Also raise PgBouncer max_client_conn</text>
+    <text x="24" y="168" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#7dd3fc">@ravi.k · avoid Friday evening deploy</text>
+  </g>
+</svg>

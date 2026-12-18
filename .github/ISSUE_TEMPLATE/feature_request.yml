@@ -1,0 +1,48 @@
+name: ✨ Feature request
+description: Suggest an idea or integration
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the workflow or pain point, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work? Sketches/API shapes welcome.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Memory / Hindsight integration
+        - PR analysis & scoring
+        - GitHub Action
+        - MCP server
+        - Band AI bridge
+        - Frontend / UX
+        - Deployment & ops
+        - Integrations (Slack, PagerDuty, Jira, ...)
+        - Docs / examples
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or tools you've looked at.
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to open a PR for this

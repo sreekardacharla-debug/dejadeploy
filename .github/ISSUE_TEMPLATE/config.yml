@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔐 Report a security vulnerability
+    url: https://github.com/sreekardacharla-debug/dejadeploy/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: 💬 Questions & ideas
+    url: https://github.com/sreekardacharla-debug/dejadeploy/discussions
+    about: Ask questions, share your org profile, or discuss ideas.
+  - name: 📖 Docs
+    url: https://github.com/sreekardacharla-debug/dejadeploy#-how-it-works
+    about: Architecture, Hindsight usage, MCP, Band AI and setup guides.

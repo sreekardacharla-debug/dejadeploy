@@ -1,0 +1,57 @@
+name: 🐛 Bug report
+description: Something broke or behaved unexpectedly
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't paste API keys, tokens, or `.env` contents.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `docker compose up --build`
+        2. Open http://localhost:3000
+        3. Click Analyze on PR #412
+        4. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Backend API / analysis pipeline
+        - Frontend console
+        - Hindsight memory integration
+        - GitHub Action workflow
+        - MCP server (app/mcp_server.py)
+        - Band AI bridge (app/band_bridge.py)
+        - Docker / deployment
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python/Node versions, Docker or local, LLM provider (Groq/OpenRouter), relevant config flags.
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / screenshots
+      description: Redact secrets and tokens first.
+      render: shell
+    validations:
+      required: false
