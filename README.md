@@ -147,6 +147,19 @@ curl -X POST http://localhost:8000/analyze \
 - **Feed new outages back in:** Paste every new production postmortem into `/incidents` right after mitigation.
 - **Weekly SRE review:** Inspect **`/services/<service>`** to review Hindsight's synthesized **Mental Models** (*What breaks it*, *Go-to people*, *Safe deploy windows*) and monthly incident trends.
 
+### Step 7 — Ask DéjàDeploy from a Band Room (optional)
+DéjàDeploy can join a [Band](https://band.ai) room as an SRE agent and answer `@mentions` with a live risk verdict:
+
+1. Install the optional SDK extra: `cd backend && pip install -e ".[band]"` (or `uv sync --extra band`).
+2. Add `BAND_AGENT_ID` and `BAND_API_KEY` (from your Band agent) plus `BACKEND_URL`, `DEJADEPLOY_ADMIN_TOKEN` / `DEJADEPLOY_WEBHOOK_TOKEN` to `.env`.
+3. Start the bridge from `backend/`:
+   ```bash
+   python -m app.band_bridge
+   ```
+4. In Band, add the agent to a room and mention it: `@DejaDeploy SRE review PR #412`. The bridge calls `POST /prs/412/analyze` and posts the risk level, score, top warnings, similar incidents, suggested reviewers, and deploy-window advice back into the room.
+
+The bridge's core logic (`extract_pr_number`, `format_verdict_message`, `handle_message`) is pure Python and covered by `backend/tests/test_band_bridge.py`; importing it never requires the `band` SDK.
+
 ---
 
 ## Demo & Video Guide
@@ -159,4 +172,5 @@ curl -X POST http://localhost:8000/analyze \
 ## Tech Stack & Future Roadmap
 
 - **Stack:** Python 3.12, FastAPI, SQLModel/SQLite (Postgres optional), `hindsight-client`, Groq / OpenRouter, Next.js 14 (App Router, standalone output), Tailwind CSS, Recharts, Framer Motion, GitHub Actions.
-- **Roadmap:** PagerDuty/Slack live incident ingestion, Jira postmortem sync, Datadog/Grafana SLO correlation, multi-repo dependency graphs, SSO/multi-tenant organization isolation, and Band AI multi-agent room coordination (not implemented in this repo yet).
+- **Integrations:** GitHub Actions PR review workflow, Prometheus `/metrics`, Band AI room bridge (`backend/app/band_bridge.py`, optional `band` extra).
+- **Roadmap:** PagerDuty/Slack live incident ingestion, Jira postmortem sync, Datadog/Grafana SLO correlation, and multi-repo dependency graphs.

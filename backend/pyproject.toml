@@ -31,6 +31,11 @@ postgres = [
 redis = [
     "redis>=5.2.0",
 ]
+# Optional Band AI room bridge (backend/app/band_bridge.py).
+# Install with: pip install -e ".[band]"  (or uv sync --extra band)
+band = [
+    "band-sdk[langgraph]",
+]
 
 [build-system]
 requires = ["hatchling"]

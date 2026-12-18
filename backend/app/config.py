@@ -75,11 +75,13 @@ class Settings(BaseSettings):
     # Demo endpoints (replay/reset) — disable in production deployments
     dejadeploy_demo_enabled: bool = True
 
-    # Band AI (roadmap placeholder)
+    # Band AI room bridge (optional; see app/band_bridge.py)
+    band_enabled: bool = False
+    band_agent_id: str = ""
+    band_api_key: str = ""
     band_human_handle: str = ""
     band_intake_room_id: str = ""
     band_api_url: str = "https://api.band.ai/api/v1"
-    band_enabled: bool = False
 
     def model_post_init(self, __context: object) -> None:
         """Load *_FILE secrets from mounted files (Docker/Kubernetes secrets support)."""
