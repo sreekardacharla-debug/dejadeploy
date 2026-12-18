@@ -31,6 +31,11 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE_REF: ${{ github.base_ref }}
         run: |
+          if [ -z "$DEJADEPLOY_PUBLIC_URL" ] || [ -z "$DEJADEPLOY_WEBHOOK_TOKEN" ]; then
+            echo "::notice title=DéjàDeploy review skipped::Set DEJADEPLOY_PUBLIC_URL and DEJADEPLOY_WEBHOOK_TOKEN repository secrets to enable incident-aware PR risk reviews."
+            exit 0
+          fi
+
           git fetch origin "$BASE_REF" --depth=1
           git diff "origin/${BASE_REF}...HEAD" > pr_diff.patch
 
@@ -96,6 +101,7 @@ jobs:
           EOF
 
       - name: Post or update DéjàDeploy PR comment
+        if: ${{ hashFiles('dejadeploy_comment.md') != '' }}
         uses: actions/github-script@v7
         with:
           script: |
