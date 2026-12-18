@@ -7,6 +7,7 @@
 **Your team's incident memory, wired into every pull request.**
 
 [![CI](https://github.com/sreekardacharla-debug/dejadeploy/actions/workflows/ci.yml/badge.svg)](https://github.com/sreekardacharla-debug/dejadeploy/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/Live%20demo-try%20it%20now-7c5cff.svg)](https://paintball-arrivals-carries-pharmaceutical.trycloudflare.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3da639.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](frontend/package.json)
@@ -14,6 +15,10 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > *"Every outage teaches your team a lesson — and then they forget it. DéjàDeploy makes sure the same mistake never ships twice."*
+
+### [▶️ Try the live demo →](https://paintball-arrivals-carries-pharmaceutical.trycloudflare.com)
+
+<sub>Hosted on a temporary Cloudflare tunnel with a pre-seeded PayKaro dataset (4 demo PRs, 25 incidents, 4,820 Hindsight memories). If the instance is offline, run it locally in 2 minutes with `docker compose up --build` — see [Quickstart](#-quickstart-2-minutes). Want a permanent link? Open an issue and we'll help you host it.</sub>
 
 [Quickstart](#-quickstart-2-minutes) · [How it works](#-how-it-works) · [GitHub Action](#-adopt-in-your-own-repo-5-minutes) · [MCP](#-use-from-claude-desktop--cursor--any-mcp-client) · [Band AI](#-ask-déjàdeploy-from-a-band-room-optional) · [Contributing](CONTRIBUTING.md)
 

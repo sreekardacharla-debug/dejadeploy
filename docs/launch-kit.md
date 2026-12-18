@@ -11,7 +11,7 @@ This is a practical playbook for getting GitHub stars the legitimate way: make t
 | Lever | What "good" looks like | Status in DéjàDeploy |
 |---|---|---|
 | **30-second comprehension** | Banner, one-line pitch, "Why", screenshot above the fold | ✅ Banner + screenshots + Memory ON/OFF table in README |
-| **Instant try** | One command to run, or a public demo link | ✅ `docker compose up --build`; ⬜ public hosted demo link (see §3) |
+| **Instant try** | One command to run, or a public demo link | ✅ `docker compose up --build` + ✅ public demo link (temporary Cloudflare tunnel — see §3) |
 | **Credible engineering** | CI badge, tests, eval gate, license, security notes | ✅ CI + 85 tests + eval gate + MIT + SECURITY.md |
 | **Shareable hook** | One thing people can repeat in a sentence | ✅ "PR-time AI reviewer powered by your incident memory" + MCP + Band AI + GitHub Action |
 | **Distribution** | Launch posts, awesome lists, communities | ⬜ use the templates below |
@@ -22,12 +22,13 @@ This is a practical playbook for getting GitHub stars the legitimate way: make t
 
 Do these on **https://github.com/sreekardacharla-debug/dejadeploy**:
 
-- [ ] **About → Description:** `PR-time AI reliability reviewer powered by Hindsight memory — remembers past outages and warns before the same mistake ships again. FastAPI + Next.js + MCP + GitHub Action.`
-- [ ] **Topics:** `ai`, `sre`, `devops`, `code-review`, `pull-request-review`, `incident-management`, `hindsight`, `memory`, `llm`, `agents`, `mcp`, `model-context-protocol`, `fastapi`, `nextjs`, `github-actions`, `band-ai`
-- [ ] **Social preview image:** upload `docs/assets/banner.svg` (GitHub accepts PNG; export the SVG to PNG at 1280×640 or use the 1280×340 banner).
+- [x] **About → Description:** `PR-time AI reliability reviewer powered by Hindsight memory — remembers past outages and warns before the same mistake ships again. FastAPI + Next.js + MCP + GitHub Action.`
+- [x] **Topics:** `ai`, `sre`, `devops`, `code-review`, `pull-request-review`, `incident-management`, `hindsight`, `memory`, `llm`, `agents`, `mcp`, `model-context-protocol`, `fastapi`, `nextjs`, `github-actions`, `band-ai`
+- [ ] **Social preview image:** upload `docs/assets/social-preview.png` (1280×640, rendered from `docs/assets/social-preview.svg`) in Settings → General → Social preview.
+- [ ] **Homepage:** set to the live demo URL (Settings → General → Homepage, or `gh repo edit sreekardacharla-debug/dejadeploy --homepage <url>`).
 - [ ] **Include in the home page:** check "Used by" / disable if noisy — keep Releases, Packages, and Discussions visible.
-- [ ] **Enable Discussions** (Settings → Features → Discussions). Issue template links to it.
-- [ ] **Add a release:** tag `v7.52.0` (or `v1.0.0`) with notes from the Band + MCP work. Releases show on the repo sidebar and are picked up by "new release" feeds.
+- [x] **Enable Discussions** (Settings → Features → Discussions). Issue template links to it.
+- [x] **Add a release:** `v7.52.0` published at https://github.com/sreekardacharla-debug/dejadeploy/releases/tag/v7.52.0 — Releases show on the repo sidebar and are picked up by "new release" feeds.
 - [ ] **Pin the repo** on your GitHub profile.
 - [ ] **Add a demo GIF** to the README top: record 15–20s of toggling Memory OFF → ON on PR #412 (Windows: Xbox Game Bar `Win+G`, or `Cap` app → export GIF, compress with `gifski`/ezgif to < 5 MB).
 
@@ -35,13 +36,20 @@ Do these on **https://github.com/sreekardacharla-debug/dejadeploy**:
 
 ## 3. The single biggest missing piece: a public demo
 
-A dead or missing demo link is the #1 reason people bounce before starring. Pick one:
+> **Status:** a working temporary demo is live at
+> **https://paintball-arrivals-carries-pharmaceutical.trycloudflare.com** (frontend, Cloudflare quick tunnel →
+> local Next.js build) → backend at **https://mega-cold-gzip-troops.trycloudflare.com** (FastAPI on `127.0.0.1:8000`
+> with real Hindsight memory, 4 demo PRs, 25 incidents, 4,820 memories). Quick tunnels are ephemeral: they die when
+> the host machine or `cloudflared` processes stop, so treat the README link as launch-week temporary and replace it
+> with a permanent host when one is available.
+
+A dead or missing demo link is the #1 reason people bounce before starring. The options considered:
 
 1. **Render Blueprint (free tier):** backend Docker service + Postgres (or SQLite disk), set env vars from `.env.example`, set `DEJADEPLOY_DEMO_ENABLED=true` for the public demo, `DEJADEPLOY_ADMIN_TOKEN` empty for demo mode or expose via a read-only token.
 2. **Railway / Fly.io:** deploy `backend/` Dockerfile; deploy `frontend/` or use Vercel with `NEXT_PUBLIC_API_URL` pointing at the backend.
-3. **Temporary:** Cloudflare quick tunnel (`cloudflared tunnel --url http://localhost:8000`) for the launch week, clearly marked as a demo link.
+3. **Temporary:** Cloudflare quick tunnel (`cloudflared tunnel --url http://localhost:8000`) for the launch week, clearly marked as a demo link. *(Currently in use — see status above.)*
 
-Then put the link in the repo **Homepage** field and at the top of the README ("▶️ Live demo" button).
+Then put the link in the repo **Homepage** field and at the top of the README ("Live demo" button).
 
 ---
 
